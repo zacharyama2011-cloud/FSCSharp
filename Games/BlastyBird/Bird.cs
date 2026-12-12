@@ -18,14 +18,14 @@ namespace BlastyBird
             var tilesTexture = Raylib.LoadTexture("Resources/background-removed.png");
 
             var frames = new List<Vector2>();
-            for (var y = 192; y <= 200; y += 8)
+            for (var y = 73; y <= 200; y += 115)
             {
                 for (var x = 73; x <= 300; x += 120)
                 {
                     frames.Add(new Vector2(x, y));
                 }
             }
-            var size = new Vector2(123, 81);
+            var size = new Vector2(110, 105);
 
             Body = new AnimatedTilesSprite(tilesTexture, frames.ToArray(), size, 0.1f, 0.5f);
             Body.StartAnimation(true);
@@ -43,7 +43,7 @@ namespace BlastyBird
             YVelocity += 12;
             if (Game.KeyboardManager.IsKeyDown(KeyboardKey.Space))
             {
-                YVelocity = -175;
+                YVelocity = -250;
             }
             
             Location = Location.Move(Go.Down, YVelocity * delta);
