@@ -40,13 +40,21 @@ namespace BlastyBird
 
         public override void Update(float delta)
         {
+            YVelocity += 12;
+            if (Game.KeyboardManager.IsKeyDown(KeyboardKey.Space))
+            {
+                YVelocity = -175;
+            }
             
+            Location = Location.Move(Go.Down, YVelocity * delta);
         }
         #endregion
 
         #region Properties
         public AnimatedTilesSprite Body { get; set; }
         public Vector2 Location { get; set; }
+
+        public float YVelocity { get; set; }
         #endregion
 
     }
